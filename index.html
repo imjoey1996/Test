@@ -7,20 +7,17 @@
     
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com https://api.ipify.org; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src https: 'self';">
     
-    <!-- SEO & Meta Tags -->
     <title>PlatoX Hub | Plato Community News, Leaders &amp; Tools</title>
     <meta name="description" content="PlatoX Hub is a trusted Plato community portal featuring the latest Plato news, server leaders, weekly game items, Coins-to-Pips calculator, guidelines, and support. مجتمع بلاتو العربي لأحدث الأخبار والقادة والأدوات.">
     <meta name="keywords" content="PlatoX, Plato app, Plato game, Plato leaders, Plato coins to pips calculator, Plato news, Plato Arabic community, بلاتو, قادة بلاتو, حاسبة بلاتو, مجتمع بلاتو">
     <meta name="author" content="YYY">
     <meta name="robots" content="index, follow">
 
-    <!-- Canonical & Languages -->
     <link rel="canonical" href="https://platoxar.com/en/home">
     <link rel="alternate" hreflang="en" href="https://platoxar.com/en/home">
     <link rel="alternate" hreflang="ar" href="https://platoxar.com/ar/home">
     <link rel="alternate" hreflang="x-default" href="https://platoxar.com/en/home">
 
-    <!-- Open Graph (Discord / Instagram / WhatsApp Preview) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PlatoX Hub">
     <meta property="og:url" content="https://platoxar.com/en/home">
@@ -28,13 +25,11 @@
     <meta property="og:description" content="Latest Plato news, global &amp; Arabic leaders, weekly items, smart Coins/Pips calculator, and community support.">
     <meta property="og:image" content="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
 
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="PlatoX Hub | News, Leaders &amp; Tools">
     <meta name="twitter:description" content="Latest Plato news, global &amp; Arabic leaders, weekly items, smart Coins/Pips calculator, and community support.">
     <meta name="twitter:image" content="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
 
-    <!-- Google Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -114,7 +109,7 @@
 
         ::selection { background: var(--primary); color: var(--bg-main); text-shadow: none; }
 
-        button, a, input, textarea, .slider-controls, .nav-btn, .nav-label, .arrow-icon, .bottom-nav-item, .lang-btn, .fit-btn, .submit-btn, .cancel-btn, .staff-tab-btn {
+        button, a, input, textarea, .slider-controls, .nav-btn, .nav-label, .arrow-icon, .bottom-nav-item, .lang-btn, .fit-btn, .submit-btn, .cancel-btn, .staff-tab-btn, .calc-preset-btn {
             touch-action: manipulation !important; user-select: none; -webkit-user-select: none;
         }
         
@@ -285,7 +280,6 @@
         .card .server-badge img, .global-leader .server-badge img, .server-badge img { width: auto !important; height: 16px !important; max-height: 16px !important; border-radius: 0 !important; border: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; object-fit: contain !important; pointer-events: none; }
         .server-badge img[alt="desi Badge"] { transform: scale(2.0) !important; margin: 0 6px !important; }
 
-        /* PlatoX Team on Discord */
         @keyframes staffFadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -464,8 +458,6 @@
         [data-theme="light"] .video-glow-box { background: rgba(0,0,0,0.05); }
         .video-glow-box video { width: 100%; display: block; border-radius: 12px; max-height: 70vh; object-fit: cover; background: #000; }
 
-        .feedback-btn-wrapper { width: 100%; display: flex; justify-content: center; } 
-
         #toast { visibility: hidden; min-width: 200px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); color: #fff; text-align: center; border-radius: 10px; padding: 12px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 25px; transform: translateX(-50%); font-size: 14px; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid var(--primary); font-family: 'Cairo', sans-serif; font-weight:bold; transition: opacity 0.3s;}
         [data-theme="light"] #toast { background: rgba(255, 255, 255, 0.95); color: #000; }
         #toast.show { visibility: visible; bottom: calc(95px + env(safe-area-inset-bottom)); opacity: 1; }
@@ -500,7 +492,36 @@
         [data-theme="light"] .calc-input-wrapper input:focus { background: rgba(0,0,0,0.05); border-color: var(--primary); }
         [data-theme="light"] .calc-input-wrapper input::placeholder { color: rgba(0,0,0,0.3); }
 
-        /* Skeleton Loaders */
+        .calc-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .calc-preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .calc-preset-btn:hover, .calc-preset-btn:active {
+            background: var(--primary);
+            color: var(--bg-main);
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--btn-active-glow);
+            transform: scale(0.97);
+        }
+        [data-theme="light"] .calc-preset-btn {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
         @keyframes skeletonPulse {
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
@@ -519,7 +540,6 @@
         .skel-line { height: 12px; width: 100%; }
         .skel-title { height: 18px; width: 60%; }
 
-        /* Minimal Footer */
         .site-footer {
             width: 100%;
             max-width: 700px;
@@ -890,19 +910,6 @@
                     <i class="fa-solid fa-circle-info custom-warning-glow" style="font-size: 24px; flex-shrink: 0;"></i>
                     <span data-i18n="be_leader_note" style="font-weight: 600;">يتم تعيين قادة جدد عند الحاجة، بحد أقصى 4 قادة لكل خادم.</span>
                 </div>
-                
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--glass-border);">
-                    <i class="fa-solid fa-comments pro-icon-glow" style="font-size: 26px;"></i>
-                    <h3 class="pro-title-glow" style="font-size: 22px; margin: 0;" data-i18n="feedback_title">آراء المجتمع</h3>
-                </div>
-                <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; font-weight: 600;" data-i18n="feedback_desc">
-                    مساحتك لمشاركة الأفكار والمقترحات حول اللعبة، وتقديم الملاحظات حول تجربتك في المجتمع، بما يسهم في تطوير المجتمع وتحسين تجربة اللاعبين.
-                </p>
-                <div class="feedback-btn-wrapper" id="feedback-wrapper">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfdTHwSEhAB_apQrXarWH9TswkuEPgkDVBt33ndhIB97sIwFg/viewform" target="_blank" rel="noopener noreferrer" class="fit-btn">
-                        <i class="fa-solid fa-paper-plane"></i> <span data-i18n="feedback_btn">تقديم الاقتراحات والملاحظات</span>
-                    </a>
-                </div>
             </div>
         </section>
 
@@ -957,10 +964,10 @@
             <div class="glass-panel calc-wrapper" style="width: 100%; max-width: 550px; padding: 25px; border-radius: 16px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
                 
                 <div class="calc-toggle" style="display: flex; background: rgba(0,0,0,0.4); border-radius: 12px; border: 1px solid var(--glass-border); padding: 4px;">
-                    <button class="calc-mode-btn active" id="btnModeCoins" onclick="setCalcMode('coins')" style="flex: 1; padding: 10px; border: none; background: rgba(255,255,255,0.1); border-radius: 8px; color: var(--primary); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
+                    <button type="button" class="calc-mode-btn active" id="btnModeCoins" onclick="setCalcMode('coins')" style="flex: 1; padding: 10px; border: none; background: rgba(255,255,255,0.1); border-radius: 8px; color: var(--primary); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
                         <img src="https://i.postimg.cc/BvWmQBsP/IMG-0571.png" alt="Coins" class="custom-calc-icon"> <span data-i18n="tabCoins">كوينز</span>
                     </button>
-                    <button class="calc-mode-btn" id="btnModePips" onclick="setCalcMode('pips')" style="flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; color: var(--text-muted); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                    <button type="button" class="calc-mode-btn" id="btnModePips" onclick="setCalcMode('pips')" style="flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; color: var(--text-muted); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;">
                         <img src="https://i.postimg.cc/d0847Zt7/IMG-0569.png" alt="Pips" class="custom-calc-icon"> <span data-i18n="tabPips">بيبس</span>
                     </button>
                 </div>
@@ -969,6 +976,8 @@
                     <input type="text" inputmode="numeric" id="calcInput" class="num-font" placeholder="أدخل عدد الكوينز..." oninput="handleCalcInput(event)">
                     <img src="https://i.postimg.cc/BvWmQBsP/IMG-0571.png" id="calcInputIcon" class="custom-input-icon" alt="icon">
                 </div>
+
+                <div class="calc-presets" id="calcPresets" dir="ltr"></div>
 
                 <div class="calc-display" style="background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); border: 1px solid var(--glass-border); border-radius: 14px; padding: 25px 15px; text-align: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.4); min-height: 130px; display: flex; flex-direction: column; justify-content: center;">
                     <div class="calc-label" data-i18n="resultTitle" style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px;">القيمة التقديرية العادلة</div>
@@ -1478,9 +1487,6 @@
                 be_leader_1: "يتم اختيار القادة بناءً على تفاعلهم الإيجابي ومشاركتهم الفعالة في المجتمع.",
                 be_leader_2: "يتم ترشيح المرشحين من قِبل القادة الحاليين ويجب الموافقة عليهم من قِبل مطور اللعبة.",
                 be_leader_note: "يتم تعيين قادة جدد عند الحاجة، بحد أقصى 4 قادة لكل خادم.",
-                feedback_title: "آراء المجتمع",
-                feedback_desc: "مساحتك لمشاركة الأفكار والمقترحات حول اللعبة، وتقديم الملاحظات حول تجربتك في المجتمع، بما يسهم في تطوير المجتمع وتحسين تجربة اللاعبين.",
-                feedback_btn: "تقديم الاقتراحات والملاحظات",
                 tips_title: "نصائح", tips_loading: "جاري تحميل النصيحة...",
                 weekly_showcase_title: "عناصر الألعاب الأسبوعية",
                 weekly_showcase_desc: "استكشف أحدث العناصر المتوفرة لهذا الأسبوع.",
@@ -1543,9 +1549,6 @@
                 be_leader_1: "Leaders are chosen based on their positive engagement and active involvement in the community.",
                 be_leader_2: "Candidates are nominated by current Leaders and must be approved by the game developer.",
                 be_leader_note: "New Leaders are appointed when needed, with a maximum of 4 Leaders per server.",
-                feedback_title: "Community Feedback",
-                feedback_desc: "A place to share your ideas and suggestions about the game, give feedback on your experience in the community, and help make the community a better place for everyone.",
-                feedback_btn: "Submit Feedback & Ideas",
                 tips_title: "Tips", tips_loading: "Loading tip...",
                 weekly_showcase_title: "WEEKLY GAME ITEMS",
                 weekly_showcase_desc: "Explore the latest items available this week.",
@@ -1913,7 +1916,6 @@
             discordStaffData = [];
 
             cachedSheetRows.forEach((cols) => {
-                // PlatoX Team on Discord (Columns A-F)
                 if (cols.length >= 2) {
                     const sRoleRaw = cols[0] ? cols[0].trim().toLowerCase() : "";
                     const sName = cols[1] ? cols[1].trim() : "";
@@ -1938,7 +1940,6 @@
                     }
                 }
 
-                // Leaders (Columns W-AC)
                 if(cols.length >= 24) {
                     const lServer = cols[22] ? cols[22].trim().toLowerCase() : "";
                     const lName = cols[23] ? cols[23].trim() : "";
@@ -1965,7 +1966,6 @@
                     }
                 }
 
-                // Oldest Players (Columns T-V)
                 if(cols.length >= 22) {
                     const pUser = escapeHTML(cols[19] ? cols[19].trim() : "");
                     const pImg = escapeHTML(cols[20] ? cols[20].trim() : "");
@@ -2050,6 +2050,27 @@
         let calcMode = 'coins'; 
         let calcAnimationReq;
 
+        const calcPresetsData = {
+            coins: [1000, 5500, 12500, 35000, 85000, 200000],
+            pips: [10, 50, 100, 250, 500, 1000]
+        };
+
+        function renderCalcPresets() {
+            const container = document.getElementById('calcPresets');
+            if (!container) return;
+            const list = calcPresetsData[calcMode] || [];
+            container.innerHTML = list.map(val =>
+                `<button type="button" class="calc-preset-btn" onclick="applyCalcPreset(${val})">${val.toLocaleString('en-US')}</button>`
+            ).join('');
+        }
+
+        function applyCalcPreset(val) {
+            const input = document.getElementById('calcInput');
+            if (!input) return;
+            input.value = val.toLocaleString('en-US');
+            runCalculation();
+        }
+
         function setCalcMode(mode) {
             calcMode = mode;
             const currentLang = document.documentElement.getAttribute('lang') || 'en';
@@ -2086,6 +2107,7 @@
             }
             
             input.value = ''; 
+            renderCalcPresets();
             runCalculation();
         }
 
@@ -2247,6 +2269,7 @@
             document.getElementById('discord-staff-grid').innerHTML = staffSkeleton.repeat(2);
             document.getElementById('oldest-players-container').innerHTML = playerRowSkeleton.repeat(3);
 
+            renderCalcPresets();
             loadDynamicData();
 
             const pathSegments = window.location.pathname.split('/').filter(Boolean);
